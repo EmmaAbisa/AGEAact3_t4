@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Desarrolladores</title>
+</head>
+<body>
+    <h1>desarrolladores</h1>
+
+    <a href="/desarrolladores/nuevo">+ Agregar nuevo desarrollador</a>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>País de origen</th>
+                <th>Año de fundación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="dev : ${desarrolladores}">
+                <td th:text="${dev.id}"></td>
+                <td th:text="${dev.nombre}"></td>
+                <td th:text="${dev.paisOrigen}"></td>
+                <td th:text="${dev.anioFundacion}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/videojuegos">Ir a Videojuegos</a>
+</body>
+</html>

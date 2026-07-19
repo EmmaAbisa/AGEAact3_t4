@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Videojuegos</title>
+</head>
+<body>
+    <h1>Catálogo de Videojuegos</h1>
+
+    <a href="/videojuegos/nuevo">+ Agregar nuevo videojuego</a>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Género</th>
+                <th>Año</th>
+                <th>Desarrollador</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="juego : ${videojuegos}">
+                <td th:text="${juego.id}"></td>
+                <td th:text="${juego.titulo}"></td>
+                <td th:text="${juego.genero}"></td>
+                <td th:text="${juego.anioLanzamiento}"></td>
+                <td th:text="${juego.desarrollador != null ? juego.desarrollador.nombre : 'Sin asignar'}"></td>
+                <td>
+                    <a th:href="@{/videojuegos/editar/{id}(id=${juego.id})}">Editar</a>
+                    |
+                    <a th:href="@{/videojuegos/eliminar/{id}(id=${juego.id})}">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

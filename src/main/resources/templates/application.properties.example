@@ -1,0 +1,12 @@
+spring.application.name=springboot-applications-act3
+
+spring.datasource.url=jdbc:mysql://localhost:3306/videojuegos_db
+spring.datasource.username=TU_USUARIO_AQUI
+spring.datasource.password=TU_PASSWORD_AQUI
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+spring.thymeleaf.cache=false
+
+server.port=8086

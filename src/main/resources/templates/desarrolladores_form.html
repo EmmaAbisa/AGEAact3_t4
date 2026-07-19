@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Desarrollador</title>
+</head>
+<body>
+    <h1>Nuevo Desarrollador</h1>
+
+    <form th:action="@{/desarrolladores/guardar}" th:object="${desarrollador}" method="post">
+
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}" required /><br><br>
+
+        <label>País de origen:</label>
+        <input type="text" th:field="*{paisOrigen}" required /><br><br>
+
+        <label>Año de fundación:</label>
+        <input type="number" th:field="*{anioFundacion}" required /><br><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a href="/desarrolladores">Volver a la lista</a>
+</body>
+</html>

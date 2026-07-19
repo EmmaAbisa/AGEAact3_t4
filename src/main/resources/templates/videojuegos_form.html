@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Videojuego</title>
+</head>
+<body>
+    <h1 th:text="${videojuego.id != null} ? 'Editar Videojuego' : 'Nuevo Videojuego'"></h1>
+
+    <form th:action="@{/videojuegos/guardar}" th:object="${videojuego}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Título:</label>
+        <input type="text" th:field="*{titulo}" required /><br><br>
+
+        <label>Género:</label>
+        <input type="text" th:field="*{genero}" required /><br><br>
+
+        <label>Año de lanzamiento:</label>
+        <input type="number" th:field="*{anioLanzamiento}" required /><br><br>
+
+        <label>Desarrollador:</label>
+<select name="desarrollador.id">
+    <option value="">-- Selecciona un desarrollador --</option>
+    <option th:each="dev : ${desarrolladores}"
+            th:value="${dev.id}"
+            th:text="${dev.nombre}"
+            th:selected="${videojuego.desarrollador != null and videojuego.desarrollador.id == dev.id}">
+    </option>
+</select><br><br>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a href="/videojuegos">Volver a la lista</a>
+</body>
+</html>
